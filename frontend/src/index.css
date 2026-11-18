@@ -1,111 +1,107 @@
+/* ===== 라이트 모드 색 ===== */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  color-scheme: light;
+  --bg: #F3F4F8;          /* 전체 배경 */
+  --surface: #FFFFFF;     /* 카드 배경 */
+  --surface-2: #F7F8FB;   /* 살짝 다른 배경 */
+  --line: #E4E6EE;        /* 테두리 */
+  --ink: #1C2033;         /* 기본 글자 */
+  --ink-2: #5E647A;       /* 보조 글자 */
+  --ink-3: #8A90A6;       /* 흐린 글자 */
+  --accent: #4C57D6;      /* 강조색 (보라) */
+  --accent-soft: #EBEDFC;
+  --on-accent: #FFFFFF;   /* 강조색 위의 글자 */
+  --side: #1D2140;        /* 사이드바 */
+  --side-ink: #C9CCE4;
+  --side-active: #2D3263;
+  --danger: #D8404A;      /* 지연, 삭제 */
+  --danger-soft: #FDECEE;
+  --warn: #B7791F;        /* 마감 임박 */
+  --warn-soft: #FDF4E3;
+  --done: #2B8A5E;        /* 완료 */
+  --done-soft: #E6F4EC;
+  --track: #E9EBF2;       /* 진척도 막대 배경 */
+  --shadow: 0 1px 2px rgba(28, 32, 51, .05);
 }
 
+/* ===== 다크 모드 색 ===== */
+/* 컴퓨터가 다크 모드이고, 사용자가 라이트를 고르지 않았을 때 */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12141F;
+    --surface: #1A1D2B;
+    --surface-2: #20243A;
+    --line: #2C3047;
+    --ink: #ECEEF6;
+    --ink-2: #A8ADC4;
+    --ink-3: #7D829A;
+    --accent: #8D96F2;
+    --accent-soft: #272C52;
+    --on-accent: #12141F;
+    --side: #0E1019;
+    --side-ink: #A8ADC4;
+    --side-active: #23284A;
+    --danger: #F0717A;
+    --danger-soft: #3A1E25;
+    --warn: #E3B05C;
+    --warn-soft: #382E1C;
+    --done: #5FC796;
+    --done-soft: #1B3328;
+    --track: #2C3047;
+    --shadow: none;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* 사용자가 다크를 직접 골랐을 때 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12141F;
+  --surface: #1A1D2B;
+  --surface-2: #20243A;
+  --line: #2C3047;
+  --ink: #ECEEF6;
+  --ink-2: #A8ADC4;
+  --ink-3: #7D829A;
+  --accent: #8D96F2;
+  --accent-soft: #272C52;
+  --on-accent: #12141F;
+  --side: #0E1019;
+  --side-ink: #A8ADC4;
+  --side-active: #23284A;
+  --danger: #F0717A;
+  --danger-soft: #3A1E25;
+  --warn: #E3B05C;
+  --warn-soft: #382E1C;
+  --done: #5FC796;
+  --done-soft: #1B3328;
+  --track: #2C3047;
+  --shadow: none;
 }
+
+/* ===== 기본 스타일 ===== */
+* { box-sizing: border-box; }
+
+html, body, #root { margin: 0; height: 100%; }
 
 body {
-  margin: 0;
+  font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* 로고: 테마에 맞는 것만 보이기 */
+.logo-dark { display: none; }
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-light { display: none; }
+  :root:not([data-theme="light"]) .logo-dark { display: inline; }
 }

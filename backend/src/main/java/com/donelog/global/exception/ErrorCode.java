@@ -11,6 +11,7 @@ public enum ErrorCode {
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED,"COMMON_002", "로그인이 필요합니다."),
     FORBIDDEN(HttpStatus.FORBIDDEN,"COMMON_003","접근 권한이 없습니다."),
     NOT_FOUND(HttpStatus.NOT_FOUND,"COMMON_004","요청한 데이터를 찾을 수 없습니다."),
+    DUPLICATE_EMAIL(HttpStatus.CONFLICT, "MEMBER_001", "이미 사용 중인 이메일 입니다."),
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR,"COMMON_005","서버 오류가 발생했습니다.");
 
     private final HttpStatus status;

@@ -16,6 +16,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.bind.annotation.*;
 // MemberService, SignupRequest, MemberResponse, LoginRequest, MemberPrincipal은 Alt+Enter로 추가
@@ -29,6 +30,7 @@ public class AuthController {
     private final MemberService memberService;
     private final AuthenticationManager authenticationManager;
     private final SecurityContextRepository securityContextRepository;
+    private final SecurityContextLogoutHandler logoutHandler = new SecurityContextLogoutHandler();
 
     @PostMapping("/signup")
     @ResponseStatus(HttpStatus.CREATED)
@@ -59,5 +61,12 @@ public class AuthController {
         // 4. 누가 로그인했는지 돌려주기
         MemberPrincipal principal = (MemberPrincipal) authentication.getPrincipal();
         return new MemberResponse(principal.getId(), principal.getEmail(), principal.getName());
+    }
+
+    @PostMapping("/logout")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void logout(HttpServletRequest request, HttpServletResponse response) {
+        // 세션(장부 기록) 지우기 + 로그인 정보 비우기
+        logoutHandler.logout(request, response, SecurityContextHolder.getContext().getAuthentication());
     }
 }

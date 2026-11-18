@@ -32,4 +32,10 @@ public class MemberService {
 
         return MemberResponse.from(memberRepository.save(member));
     }
+
+    public MemberResponse getMember(Long memberId) {
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.NOT_FOUND));
+        return MemberResponse.from(member);
+    }
 }

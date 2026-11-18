@@ -1,5 +1,8 @@
 package com.donelog.global.config;
 
+import com.donelog.global.exception.BusinessException;
+import com.donelog.global.exception.ErrorCode;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -12,9 +15,16 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.web.servlet.HandlerExceptionResolver;
 
 @Configuration
 public class SecurityConfig {
+
+    private final HandlerExceptionResolver resolver;
+
+    public SecurityConfig(@Qualifier("handlerExceptionResolver") HandlerExceptionResolver resolver) {
+        this.resolver = resolver;
+    }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -25,7 +35,16 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**",
                                 "/api/health", "/api/auth/**").permitAll()
-                        .anyRequest().authenticated());
+                        .anyRequest().authenticated())
+                .exceptionHandling(exception -> exception
+                        // 로그인 안 함 → 401
+                        .authenticationEntryPoint((request, response, e) ->
+                                resolver.resolveException(request, response, null,
+                                        new BusinessException(ErrorCode.UNAUTHORIZED)))
+                        // 로그인은 했지만 권한 없음 → 403
+                        .accessDeniedHandler((request, response, e) ->
+                                resolver.resolveException(request, response, null,
+                                        new BusinessException(ErrorCode.FORBIDDEN))));
 
         return http.build();
     }

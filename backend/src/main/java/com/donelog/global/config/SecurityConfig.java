@@ -3,6 +3,7 @@ package com.donelog.global.config;
 import com.donelog.global.exception.BusinessException;
 import com.donelog.global.exception.ErrorCode;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -13,6 +14,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.rememberme.TokenBasedRememberMeServices;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.servlet.HandlerExceptionResolver;
@@ -27,11 +29,12 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity http, TokenBasedRememberMeServices rememberMeServices) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
                 .securityContext(context -> context
                         .securityContextRepository(securityContextRepository()))
+                .rememberMe(remember -> remember.rememberMeServices(rememberMeServices))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**",
                                 "/api/health", "/api/auth/**").permitAll()
@@ -68,4 +71,16 @@ public class SecurityConfig {
     public SecurityContextRepository securityContextRepository() {
         return new HttpSessionSecurityContextRepository();
     }
+
+    // 자동 로그인 증표 발급기 (14일)
+    @Bean
+    public TokenBasedRememberMeServices rememberMeServices(
+            @Value("${REMEMBER_ME_KEY}") String key,
+            UserDetailsService userDetailsService) {
+        TokenBasedRememberMeServices services = new TokenBasedRememberMeServices(key, userDetailsService);
+        services.setTokenValiditySeconds(60 * 60 * 24 * 14);
+        services.setAlwaysRemember(true); // 체크 여부는 컨트롤러에서 직접 판단
+        return services;
+    }
+
 }

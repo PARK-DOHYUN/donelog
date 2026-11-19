@@ -17,6 +17,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
+import org.springframework.security.web.authentication.rememberme.TokenBasedRememberMeServices;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.bind.annotation.*;
 // MemberService, SignupRequest, MemberResponse, LoginRequest, MemberPrincipal은 Alt+Enter로 추가
@@ -31,6 +32,7 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final SecurityContextRepository securityContextRepository;
     private final SecurityContextLogoutHandler logoutHandler = new SecurityContextLogoutHandler();
+    private final TokenBasedRememberMeServices rememberMeServices;
 
     @PostMapping("/signup")
     @ResponseStatus(HttpStatus.CREATED)
@@ -58,6 +60,11 @@ public class AuthController {
         SecurityContextHolder.setContext(context);
         securityContextRepository.saveContext(context, httpRequest, httpResponse);
 
+        // 로그인 상태 유지에 체크했으면 자동 로그인 증표 발급
+        if (Boolean.TRUE.equals(request.rememberMe())) {
+            rememberMeServices.loginSuccess(httpRequest, httpResponse, authentication);
+        }
+
         // 4. 누가 로그인했는지 돌려주기
         MemberPrincipal principal = (MemberPrincipal) authentication.getPrincipal();
         return new MemberResponse(principal.getId(), principal.getEmail(), principal.getName());
@@ -66,7 +73,8 @@ public class AuthController {
     @PostMapping("/logout")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void logout(HttpServletRequest request, HttpServletResponse response) {
-        // 세션(장부 기록) 지우기 + 로그인 정보 비우기
-        logoutHandler.logout(request, response, SecurityContextHolder.getContext().getAuthentication());
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        rememberMeServices.logout(request, response, authentication); // 증표 삭제
+        logoutHandler.logout(request, response, authentication);      // 세션 삭제
     }
 }

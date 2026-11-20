@@ -1,19 +1,24 @@
-import { useEffect, useState } from 'react'
-import { api } from '../api/client'
+import { useNavigate } from 'react-router'
+import { useAuth } from '../auth/AuthContext'
 
 function HomePage() {
-  const [status, setStatus] = useState('확인 중...')
+  const { member, logout } = useAuth()
+  const navigate = useNavigate()
 
-  useEffect(() => {
-    api<{ status: string }>('/health')
-      .then((data) => setStatus(`서버 연결 성공: ${data.status}`))
-      .catch(() => setStatus('서버 연결 실패'))
-  }, [])
+  const handleLogout = async () => {
+    await logout()
+    navigate('/login', { replace: true })
+  }
 
   return (
-    <div>
-      <h1>홈 화면</h1>
-      <p>{status}</p>
+    <div style={{ padding: 40, display: 'grid', gap: 16, justifyItems: 'start' }}>
+      <h1 style={{ margin: 0 }}>{member?.name}님, 환영해요</h1>
+      <p style={{ margin: 0, color: 'var(--ink-2)' }}>{member?.email}</p>
+      <button onClick={handleLogout}
+              style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid var(--line)',
+                       background: 'var(--surface)', cursor: 'pointer' }}>
+        로그아웃
+      </button>
     </div>
   )
 }

@@ -26,7 +26,7 @@ function SignupPage() {
     setSubmitting(true)
     try {
       await signup(form)
-      navigate('/login') // 가입 성공 → 로그인 화면으로
+      navigate('/login', { state: { signedUp: true } }) // "가입하고 왔어요" 쪽지 같이 보내기
     } catch (err) {
       const error = err as ApiError
       if (error.errors && error.errors.length > 0) {

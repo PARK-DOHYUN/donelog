@@ -1,16 +1,28 @@
-export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const res = await fetch(`/api${path}`, {
-    ...options,
-    headers: { 'Content-Type': 'application/json', ...options.headers },
-    credentials: 'include', // 로그인 쿠키 같이 보내기
-  })
+// 백엔드 ErrorResponse와 같은 모양
+export type ApiError = {
+  code: string
+  message: string
+  errors?: { field: string; message: string }[]
+}
 
-  if (!res.ok) {
-    // 백엔드에서 만든 에러 형식 {code, message, errors}를 그대로 던짐
-    const error = await res.json().catch(() => null)
-    throw error ?? { code: 'UNKNOWN', message: '요청에 실패했습니다.' }
+export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
+  let res: Response
+  try {
+    res = await fetch(`/api${path}`, {
+      ...options,
+      headers: { 'Content-Type': 'application/json', ...options.headers },
+      credentials: 'include',
+    })
+  } catch {
+    // 서버가 꺼져 있거나 인터넷이 끊김
+    throw { code: 'NETWORK', message: '서버에 연결할 수 없습니다.' } satisfies ApiError
   }
 
-  if (res.status === 204) return undefined as T // 응답 내용이 없을 때
+  if (!res.ok) {
+    const error = await res.json().catch(() => null)
+    throw (error ?? { code: 'UNKNOWN', message: '요청에 실패했습니다.' }) as ApiError
+  }
+
+  if (res.status === 204) return undefined as T
   return res.json()
 }

@@ -50,4 +50,13 @@ public class Project extends BaseTimeEntity {
         this.endDate = endDate;
         this.status = ProjectStatus.IN_PROGRESS;   // 새 프로젝트는 항상 진행 중
     }
+
+    public void update(String name, String description, String goal,
+                       LocalDate startDate, LocalDate endDate) {
+        this.name = name;
+        this.description = description;
+        this.goal = goal;
+        this.startDate = startDate;
+        this.endDate = endDate;
+    }
 }

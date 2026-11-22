@@ -2,6 +2,7 @@ package com.donelog.domain.project;
 
 import com.donelog.domain.project.dto.ProjectCreateRequest;
 import com.donelog.domain.project.dto.ProjectResponse;
+import com.donelog.domain.project.dto.ProjectUpdateRequest;
 import com.donelog.global.security.MemberPrincipal;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -28,5 +29,25 @@ public class ProjectController {
     @GetMapping
     public List<ProjectResponse> getMyProjects(@AuthenticationPrincipal MemberPrincipal principal) {
         return projectService.getMyProjects(principal.getId());
+    }
+
+    @GetMapping("/{projectId}")
+    public ProjectResponse getProject(@AuthenticationPrincipal MemberPrincipal principal,
+                                      @PathVariable Long projectId) {
+        return projectService.getProject(principal.getId(), projectId);
+    }
+
+    @PutMapping("/{projectId}")
+    public ProjectResponse update(@AuthenticationPrincipal MemberPrincipal principal,
+                                  @PathVariable Long projectId,
+                                  @Valid @RequestBody ProjectUpdateRequest request) {
+        return projectService.update(principal.getId(), projectId, request);
+    }
+
+    @DeleteMapping("/{projectId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@AuthenticationPrincipal MemberPrincipal principal,
+                       @PathVariable Long projectId) {
+        projectService.delete(principal.getId(), projectId);
     }
 }

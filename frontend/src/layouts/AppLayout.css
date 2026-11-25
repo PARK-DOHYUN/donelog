@@ -77,3 +77,27 @@
 
 /* ===== 본문 ===== */
 .main { min-width: 0; overflow-y: auto; }
+
+/* ===== 프로젝트 목록 ===== */
+.project-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.project-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+.project-badge.is-done { background: var(--done); }
+.nav-item .label { overflow: hidden; text-overflow: ellipsis; }
+.sidebar-empty { margin: 0; padding: 0 10px; font-size: 12px; opacity: .6; }
+.is-collapsed .sidebar-empty { display: none; }
+
+/* 사이드바 안에서는 포커스 테두리를 안쪽으로 */
+.sidebar :focus-visible { outline-offset: -2px; }
+/* 이미 강조된(현재 페이지) 항목은 포커스 테두리 생략 */
+.sidebar .nav-item.active:focus-visible { outline: none; }

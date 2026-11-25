@@ -1,11 +1,12 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
-import AuthProvider from './auth/AuthProvider'
-import RequireAuth from './auth/RequireAuth'
-import GuestOnly from './auth/GuestOnly'
-import LoginPage from './pages/LoginPage'
-import SignupPage from './pages/SignupPage'
-import HomePage from './pages/HomePage'
-import ProjectPage from './pages/ProjectPage'
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import AuthProvider from "./auth/AuthProvider";
+import RequireAuth from "./auth/RequireAuth";
+import GuestOnly from "./auth/GuestOnly";
+import LoginPage from "./pages/LoginPage";
+import SignupPage from "./pages/SignupPage";
+import HomePage from "./pages/HomePage";
+import ProjectPage from "./pages/ProjectPage";
+import AppLayout from "./layouts/AppLayout";
 
 function App() {
   return (
@@ -20,8 +21,10 @@ function App() {
 
           {/* 로그인한 사람만 */}
           <Route element={<RequireAuth />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/projects/:projectId" element={<ProjectPage />} />
+            <Route element={<AppLayout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/projects/:projectId" element={<ProjectPage />} />
+            </Route>
           </Route>
 
           {/* 없는 주소 → 홈으로 */}
@@ -29,7 +32,7 @@ function App() {
         </Routes>
       </AuthProvider>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;

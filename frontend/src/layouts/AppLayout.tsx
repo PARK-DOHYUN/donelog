@@ -7,6 +7,8 @@ import logoDark from "../assets/donelog-logo-dark.svg";
 import symbolDark from "../assets/donelog-symbol-dark.svg";
 import "./AppLayout.css";
 
+import ProfileMenu from "./ProfileMenu";
+
 // 안쪽 화면(홈, 프로젝트)들이 받아 쓸 값의 모양
 export type LayoutContext = {
   projects: Project[];
@@ -106,8 +108,8 @@ function AppLayout() {
           </ul>
         </div>
 
-        <div className="sidebar-bottom">
-          {/* ②-6c에서 프로필 메뉴를 넣어요 */}
+                <div className="sidebar-bottom">
+          <ProfileMenu />
         </div>
       </aside>
 

@@ -171,3 +171,29 @@
 }
 .menu-item:hover { background: var(--surface-2); }
 .profile-btn.is-open:focus-visible { outline: none; }
+
+/* ===== 다크 모드 토글 ===== */
+.menu-item-text { flex: 1; }   /* 글자가 남는 공간을 차지 → 스위치가 오른쪽 끝으로 */
+.switch {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--track);
+  transition: background .2s ease;
+}
+.switch.is-on { background: var(--accent); }
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  transition: transform .2s ease;
+}
+.switch.is-on .switch-knob { transform: translateX(14px); }   /* 켜지면 동그라미가 오른쪽으로 */
+.menu-divider { height: 1px; margin: 4px 0; background: var(--line); }

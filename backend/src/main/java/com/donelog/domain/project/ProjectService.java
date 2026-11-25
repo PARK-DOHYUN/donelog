@@ -4,6 +4,7 @@ import com.donelog.domain.member.Member;
 import com.donelog.domain.member.MemberRepository;
 import com.donelog.domain.project.dto.ProjectCreateRequest;
 import com.donelog.domain.project.dto.ProjectResponse;
+import com.donelog.domain.project.dto.ProjectStatusRequest;
 import com.donelog.domain.project.dto.ProjectUpdateRequest;
 import com.donelog.global.exception.BusinessException;
 import com.donelog.global.exception.ErrorCode;
@@ -68,6 +69,13 @@ public class ProjectService {
                 request.startDate(), request.endDate());
 
         return ProjectResponse.from(project);   // save() 안 불러도 DB에 반영됨
+    }
+
+    @Transactional
+    public ProjectResponse changeStatus(Long memberId, Long projectId, ProjectStatusRequest request) {
+        Project project = findProjectWithAccess(memberId, projectId);   // 403 검사 재사용
+        project.changeStatus(request.status());                         // 변경 감지로 저장
+        return ProjectResponse.from(project);
     }
 
     @Transactional

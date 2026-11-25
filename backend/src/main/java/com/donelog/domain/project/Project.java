@@ -59,4 +59,8 @@ public class Project extends BaseTimeEntity {
         this.startDate = startDate;
         this.endDate = endDate;
     }
+
+    public void changeStatus(ProjectStatus status) {
+        this.status = status;
+    }
 }

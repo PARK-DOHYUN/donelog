@@ -2,6 +2,7 @@ package com.donelog.domain.project;
 
 import com.donelog.domain.project.dto.ProjectCreateRequest;
 import com.donelog.domain.project.dto.ProjectResponse;
+import com.donelog.domain.project.dto.ProjectStatusRequest;
 import com.donelog.domain.project.dto.ProjectUpdateRequest;
 import com.donelog.global.security.MemberPrincipal;
 import jakarta.validation.Valid;
@@ -42,6 +43,13 @@ public class ProjectController {
                                   @PathVariable Long projectId,
                                   @Valid @RequestBody ProjectUpdateRequest request) {
         return projectService.update(principal.getId(), projectId, request);
+    }
+
+    @PatchMapping("/{projectId}/status")
+    public ProjectResponse changeStatus(@AuthenticationPrincipal MemberPrincipal principal,
+                                        @PathVariable Long projectId,
+                                        @Valid @RequestBody ProjectStatusRequest request) {
+        return projectService.changeStatus(principal.getId(), projectId, request);
     }
 
     @DeleteMapping("/{projectId}")

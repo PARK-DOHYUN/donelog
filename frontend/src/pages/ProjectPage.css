@@ -1,0 +1,86 @@
+.project-page { padding: 32px; }
+.project-loading { color: var(--ink-3); }
+
+/* ===== 머리 부분 ===== */
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.project-chips { display: flex; gap: 6px; margin-bottom: 10px; }
+.project-title { margin: 0; font-size: 26px; font-weight: 700; color: var(--ink); }
+.project-period {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.project-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.project-action-error { font-size: 13px; color: var(--danger); }
+
+/* ===== 탭 ===== */
+.project-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 24px;
+  box-shadow: inset 0 -1px 0 var(--line);   /* 회색 선을 안쪽 그림자로 */
+  overflow-x: auto;                          /* 화면이 좁으면 옆으로 스크롤 */
+  scrollbar-width: none;                     /* 스크롤바는 숨김 */
+}
+.project-tab {
+  padding: 10px 14px;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.project-tab { outline-offset: -2px; border-radius: 6px 6px 0 0; }
+.project-tab:hover { color: var(--ink); }
+.project-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+.project-content { padding-top: 24px; }
+
+/* ===== 403·404 안내 ===== */
+.project-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 80px 20px;
+  text-align: center;
+  color: var(--ink-3);
+}
+.project-notice-title { margin: 8px 0 0; font-size: 18px; font-weight: 700; color: var(--ink); }
+.project-notice-sub { margin: 0 0 12px; }
+.project-notice .btn-secondary { text-decoration: none; }
+
+/* ===== 개요 탭 ===== */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.overview-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.overview-label { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.overview-text { margin: 0; line-height: 1.6; color: var(--ink); white-space: pre-wrap; }
+.overview-text.is-empty { color: var(--ink-3); }
+
+/* ===== 준비 중 탭 ===== */
+.tab-placeholder {
+  padding: 60px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--ink-3);
+}
+.tab-placeholder strong { display: block; margin-bottom: 6px; font-size: 16px; color: var(--ink); }

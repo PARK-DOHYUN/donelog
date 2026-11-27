@@ -6,6 +6,8 @@ import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
 import HomePage from "./pages/HomePage";
 import ProjectPage from "./pages/ProjectPage";
+import OverviewTab from "./pages/project/OverviewTab";
+import TabPlaceholder from "./pages/project/TabPlaceholder";
 import AppLayout from "./layouts/AppLayout";
 
 function App() {
@@ -23,7 +25,25 @@ function App() {
           <Route element={<RequireAuth />}>
             <Route element={<AppLayout />}>
               <Route path="/" element={<HomePage />} />
-              <Route path="/projects/:projectId" element={<ProjectPage />} />
+              <Route path="/projects/:projectId" element={<ProjectPage />}>
+                <Route index element={<Navigate to="overview" replace />} />
+                <Route path="overview" element={<OverviewTab />} />
+                <Route path="board" element={<TabPlaceholder title="보드" />} />
+                <Route path="tasks" element={<TabPlaceholder title="작업" />} />
+                <Route
+                  path="schedule"
+                  element={<TabPlaceholder title="일정" />}
+                />
+                <Route
+                  path="planning"
+                  element={<TabPlaceholder title="기획" />}
+                />
+                <Route
+                  path="history"
+                  element={<TabPlaceholder title="변경 기록" />}
+                />
+                <Route path="retro" element={<TabPlaceholder title="회고" />} />
+              </Route>
             </Route>
           </Route>
 

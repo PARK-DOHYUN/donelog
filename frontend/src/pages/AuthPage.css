@@ -19,43 +19,6 @@
 .auth-sub { color: var(--ink-2); text-align: center; margin: 0 0 24px; }
 
 .auth-form { display: grid; gap: 16px; }
-.field { display: grid; gap: 6px; }
-.field label { font-size: 13px; font-weight: 600; }
-.field input {
-  height: 42px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface-2);
-}
-.field input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-.field.has-error input { border-color: var(--danger); }
-.field-error { color: var(--danger); font-size: 12px; }
-
-.form-error {
-  background: var(--danger-soft);
-  color: var(--danger);
-  padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 13px;
-}
-.btn-primary {
-  height: 44px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-  cursor: pointer;
-}
-.btn-primary:disabled { opacity: .6; cursor: default; }
-
-.auth-footer { margin-top: 20px; text-align: center; color: var(--ink-2); }
-.auth-footer a { color: var(--accent); font-weight: 600; }
 
 .form-notice {
   background: var(--done-soft);
@@ -73,3 +36,6 @@
   user-select: none;
 }
 .check input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+.auth-footer { margin-top: 20px; text-align: center; color: var(--ink-2); }
+.auth-footer a { color: var(--accent); font-weight: 600; }

@@ -22,3 +22,11 @@ export function dDayLabel(days: number) {
   if (days === 0) return 'D-Day'
   return `${-days}일 지남`
 }
+
+// Date → "2026-11-27" (날짜 입력칸에 넣는 모양)
+export function toDateInput(date: Date) {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}

@@ -12,6 +12,7 @@ import ProfileMenu from "./ProfileMenu";
 // 안쪽 화면(홈, 프로젝트)들이 받아 쓸 값의 모양
 export type LayoutContext = {
   projects: Project[];
+  projectsLoaded: boolean; // ← 추가: 처음 불러오기가 끝났는지
   reloadProjects: () => void;
 };
 
@@ -27,12 +28,14 @@ function loadCollapsed() {
 function AppLayout() {
   const [collapsed, setCollapsed] = useState(loadCollapsed);
   const [projects, setProjects] = useState<Project[]>([]);
+  const [projectsLoaded, setProjectsLoaded] = useState(false);
 
   // 목록 다시 불러오기 (프로젝트를 만들거나 지운 뒤에도 호출)
   const reloadProjects = useCallback(() => {
     getMyProjects()
       .then(setProjects)
-      .catch(() => setProjects([]));
+      .catch(() => setProjects([]))
+      .finally(() => setProjectsLoaded(true));
   }, []);
 
   // 처음 켜질 때 한 번 불러오기
@@ -92,13 +95,21 @@ function AppLayout() {
         <div className="sidebar-section">
           <div className="sidebar-label">프로젝트</div>
 
-          {projects.length === 0 && <p className="sidebar-empty">아직 프로젝트가 없어요</p>}
+          {projectsLoaded && projects.length === 0 && (
+            <p className="sidebar-empty">아직 프로젝트가 없어요</p>
+          )}
 
           <ul className="project-list">
             {projects.map((p) => (
               <li key={p.id}>
-                <NavLink to={`/projects/${p.id}`} className="nav-item" title={p.name}>
-                  <span className={`project-badge ${p.status === "COMPLETED" ? "is-done" : ""}`}>
+                <NavLink
+                  to={`/projects/${p.id}`}
+                  className="nav-item"
+                  title={p.name}
+                >
+                  <span
+                    className={`project-badge ${p.status === "COMPLETED" ? "is-done" : ""}`}
+                  >
                     {p.name.charAt(0)}
                   </span>
                   <span className="label">{p.name}</span>
@@ -108,13 +119,17 @@ function AppLayout() {
           </ul>
         </div>
 
-                <div className="sidebar-bottom">
+        <div className="sidebar-bottom">
           <ProfileMenu />
         </div>
       </aside>
 
       <main className="main">
-        <Outlet context={{ projects, reloadProjects } satisfies LayoutContext} />
+        <Outlet
+          context={
+            { projects, projectsLoaded, reloadProjects } satisfies LayoutContext
+          }
+        />
       </main>
     </div>
   );

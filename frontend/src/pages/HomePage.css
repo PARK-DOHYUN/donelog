@@ -1,0 +1,78 @@
+.home { max-width: 1120px; padding: 32px; }
+
+.home-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.home-title { margin: 0; font-size: 24px; font-weight: 700; }
+.home-sub { margin: 4px 0 0; color: var(--ink-2); }
+
+/* 카드 격자: 화면 너비에 맞춰 한 줄에 들어가는 만큼 자동 배치 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.project-card.is-done { opacity: .75; }
+
+.card-top { display: flex; align-items: center; justify-content: space-between; }
+.status-chip,
+.due-chip { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.status-chip { background: var(--accent-soft); color: var(--accent); }
+.status-chip.is-done { background: var(--done-soft); color: var(--done); }
+.due-chip { background: var(--surface-2); color: var(--ink-2); }
+.due-chip.is-soon { background: var(--warn-soft); color: var(--warn); }      /* 7일 이내 */
+.due-chip.is-late { background: var(--danger-soft); color: var(--danger); }  /* 지남 */
+
+.card-title { margin: 0; font-size: 16px; font-weight: 700; }
+.card-desc {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  display: -webkit-box;          /* 설명은 최대 2줄, 넘치면 ... */
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-period { display: flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: 12px; }
+
+.card-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;              /* 카드 높이가 달라도 진척도는 항상 맨 아래 */
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.progress-track { flex: 1; height: 6px; overflow: hidden; border-radius: 999px; background: var(--track); }
+.progress-bar { height: 100%; border-radius: inherit; background: var(--accent); }
+
+/* 프로젝트가 없을 때 */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 64px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  color: var(--ink-3);
+  text-align: center;
+}
+.empty-title { margin: 8px 0 0; color: var(--ink); font-size: 16px; font-weight: 600; }
+.empty-sub { margin: 0; color: var(--ink-2); }

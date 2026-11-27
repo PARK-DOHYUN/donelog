@@ -31,3 +31,7 @@
 .modal-close:hover { background: var(--surface-2); }
 .modal-form { display: grid; gap: 16px; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+/* 확인 팝업의 안내 문장 */
+.confirm-message { margin: 0; color: var(--ink-2); line-height: 1.6; }
+.confirm-message strong { color: var(--ink); }

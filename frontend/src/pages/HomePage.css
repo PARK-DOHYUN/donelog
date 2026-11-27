@@ -76,3 +76,40 @@
 }
 .empty-title { margin: 8px 0 0; color: var(--ink); font-size: 16px; font-weight: 600; }
 .empty-sub { margin: 0; color: var(--ink-2); }
+
+/* ===== 카드 전체 클릭 + 메뉴 ===== */
+.project-card { position: relative; }   /* 투명 막의 기준 */
+.card-link { color: inherit; }
+.card-link::after {                     /* 제목 링크가 카드 전체를 덮음 */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.card-top-right { display: flex; align-items: center; gap: 6px; }
+
+.card-menu { position: relative; z-index: 1; }   /* 투명 막보다 위층 → 따로 클릭됨 */
+.card-menu-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.card-menu-btn:hover { background: var(--surface-2); color: var(--ink); }
+.card-menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 140px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
+.menu-item.is-danger { color: var(--danger); }

@@ -140,7 +140,8 @@ a { color: inherit; text-decoration: none; }
 
 /* ===== 공통 버튼 ===== */
 .btn-primary,
-.btn-secondary {
+.btn-secondary,
+.btn-danger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -154,4 +155,6 @@ a { color: inherit; text-decoration: none; }
 .btn-primary { border: 0; background: var(--accent); color: var(--on-accent); }
 .btn-secondary { border: 1px solid var(--line); background: transparent; color: var(--ink); }
 .btn-secondary:hover { background: var(--surface-2); }
-.btn-primary:disabled { opacity: .6; cursor: default; }
+.btn-danger { border: 0; background: var(--danger); color: #fff; }
+.btn-primary:disabled,
+.btn-danger:disabled { opacity: .6; cursor: default; }

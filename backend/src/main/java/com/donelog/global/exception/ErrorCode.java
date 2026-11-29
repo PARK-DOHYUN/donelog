@@ -17,7 +17,8 @@ public enum ErrorCode {
     DUPLICATE_EMAIL(HttpStatus.CONFLICT, "MEMBER_001", "이미 사용 중인 이메일입니다."),
     LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "AUTH_001", "이메일 또는 비밀번호가 올바르지 않습니다."),
     INVALID_DATE_RANGE(HttpStatus.BAD_REQUEST, "PROJECT_001", "마감일은 시작일보다 빠를 수 없습니다."),
-    PROJECT_NOT_FOUND(HttpStatus.NOT_FOUND, "PROJECT_002", "프로젝트를 찾을 수 없습니다.");
+    PROJECT_NOT_FOUND(HttpStatus.NOT_FOUND, "PROJECT_002", "프로젝트를 찾을 수 없습니다."),
+    PART_NOT_FOUND(HttpStatus.NOT_FOUND, "PART_001", "파트를 찾을 수 없습니다.");
 
     private final HttpStatus status;
     private final String code;

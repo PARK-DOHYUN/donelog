@@ -2,6 +2,7 @@ package com.donelog.domain.project;
 
 import com.donelog.domain.member.Member;
 import com.donelog.domain.member.MemberRepository;
+import com.donelog.domain.part.PartRepository;
 import com.donelog.domain.project.dto.ProjectCreateRequest;
 import com.donelog.domain.project.dto.ProjectResponse;
 import com.donelog.domain.project.dto.ProjectStatusRequest;
@@ -23,6 +24,8 @@ public class ProjectService {
     private final ProjectRepository projectRepository;
     private final ProjectMemberRepository projectMemberRepository;
     private final MemberRepository memberRepository;
+    private final PartRepository partRepository;
+    private final ProjectAccessChecker projectAccessChecker;
 
     @Transactional
     public ProjectResponse create(Long memberId, ProjectCreateRequest request) {
@@ -56,44 +59,34 @@ public class ProjectService {
     }
 
     public ProjectResponse getProject(Long memberId, Long projectId) {
-        Project project = findProjectWithAccess(memberId, projectId);
+        Project project = projectAccessChecker.check(memberId, projectId);
         return ProjectResponse.from(project);
     }
 
     @Transactional
     public ProjectResponse update(Long memberId, Long projectId, ProjectUpdateRequest request) {
-        Project project = findProjectWithAccess(memberId, projectId);
+        Project project = projectAccessChecker.check(memberId, projectId);
         validateDateRange(request.startDate(), request.endDate());
 
         project.update(request.name(), request.description(), request.goal(),
                 request.startDate(), request.endDate());
 
-        return ProjectResponse.from(project);   // save() 안 불러도 DB에 반영됨
+        return ProjectResponse.from(project);   // save() 안 불러도 DB에 반영됨 (변경 감지)
     }
 
     @Transactional
     public ProjectResponse changeStatus(Long memberId, Long projectId, ProjectStatusRequest request) {
-        Project project = findProjectWithAccess(memberId, projectId);   // 403 검사 재사용
-        project.changeStatus(request.status());                         // 변경 감지로 저장
+        Project project = projectAccessChecker.check(memberId, projectId);
+        project.changeStatus(request.status());
         return ProjectResponse.from(project);
     }
 
     @Transactional
     public void delete(Long memberId, Long projectId) {
-        Project project = findProjectWithAccess(memberId, projectId);
-        projectMemberRepository.deleteByProjectId(projectId);   // 자식(연결표) 먼저
-        projectRepository.delete(project);                      // 부모(프로젝트) 나중
-    }
-
-    // 프로젝트가 있고, 내가 그 프로젝트 멤버인지 확인
-    private Project findProjectWithAccess(Long memberId, Long projectId) {
-        Project project = projectRepository.findById(projectId)
-                .orElseThrow(() -> new BusinessException(ErrorCode.PROJECT_NOT_FOUND));
-
-        if (!projectMemberRepository.existsByProjectIdAndMemberId(projectId, memberId)) {
-            throw new BusinessException(ErrorCode.FORBIDDEN);
-        }
-        return project;
+        Project project = projectAccessChecker.check(memberId, projectId);
+        partRepository.deleteByProjectId(projectId);            // 자식 1: 파트 (3-2에서 작업이 이 앞에 붙어요)
+        projectMemberRepository.deleteByProjectId(projectId);   // 자식 2: 연결표
+        projectRepository.delete(project);                      // 부모: 프로젝트
     }
 
     private void validateDateRange(LocalDate startDate, LocalDate endDate) {

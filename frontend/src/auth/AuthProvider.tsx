@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { getMe, logout as logoutApi } from '../api/auth'
 import type { Member } from '../api/auth'
+import { UNAUTHORIZED_EVENT } from '../api/client'
 import { AuthContext } from './AuthContext'
 
 function AuthProvider({ children }: { children: ReactNode }) {
@@ -14,6 +15,13 @@ function AuthProvider({ children }: { children: ReactNode }) {
       .then(setMember)
       .catch(() => setMember(null))
       .finally(() => setLoading(false))
+  }, [])
+
+  // 어느 요청에서든 401 경보가 울리면 → 화면도 로그아웃 상태로
+  useEffect(() => {
+    const onUnauthorized = () => setMember(null)
+    window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized)
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized)
   }, [])
 
   const logout = async () => {

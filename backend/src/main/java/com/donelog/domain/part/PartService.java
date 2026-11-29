@@ -5,6 +5,7 @@ import com.donelog.domain.part.dto.PartResponse;
 import com.donelog.domain.part.dto.PartStatusRequest;
 import com.donelog.domain.project.Project;
 import com.donelog.domain.project.ProjectAccessChecker;
+import com.donelog.domain.task.TaskRepository;
 import com.donelog.global.exception.BusinessException;
 import com.donelog.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ import java.util.List;
 public class PartService {
 
     private final PartRepository partRepository;
+    private final TaskRepository taskRepository;
     private final ProjectAccessChecker projectAccessChecker;
 
     @Transactional
@@ -55,7 +57,8 @@ public class PartService {
     @Transactional
     public void delete(Long memberId, Long partId) {
         Part part = findPartWithAccess(memberId, partId);
-        partRepository.delete(part);   // 3-2: 이 파트의 작업부터 지우는 줄이 앞에 붙어요
+        taskRepository.deleteByPartId(partId);   // 자식: 작업 먼저
+        partRepository.delete(part);             // 부모: 파트
     }
 
     // 파트가 있고 → 그 파트의 프로젝트 멤버인지 확인

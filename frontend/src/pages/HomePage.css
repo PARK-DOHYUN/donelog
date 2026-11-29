@@ -32,13 +32,7 @@
 .project-card.is-done { opacity: .75; }
 
 .card-top { display: flex; align-items: center; justify-content: space-between; }
-.status-chip,
-.due-chip { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-.status-chip { background: var(--accent-soft); color: var(--accent); }
-.status-chip.is-done { background: var(--done-soft); color: var(--done); }
-.due-chip { background: var(--surface-2); color: var(--ink-2); }
-.due-chip.is-soon { background: var(--warn-soft); color: var(--warn); }      /* 7일 이내 */
-.due-chip.is-late { background: var(--danger-soft); color: var(--danger); }  /* 지남 */
+
 
 .card-title { margin: 0; font-size: 16px; font-weight: 700; }
 .card-desc {
@@ -113,3 +107,12 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
 }
 .menu-item.is-danger { color: var(--danger); }
+
+/* ===== 공통 칩 (홈 카드, 프로젝트 화면) ===== */
+.status-chip,
+.due-chip { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.status-chip { background: var(--accent-soft); color: var(--accent); }
+.status-chip.is-done { background: var(--done-soft); color: var(--done); }
+.due-chip { background: var(--surface-2); color: var(--ink-2); }
+.due-chip.is-soon { background: var(--warn-soft); color: var(--warn); }      /* 7일 이내 */
+.due-chip.is-late { background: var(--danger-soft); color: var(--danger); }  /* 지남 */

@@ -87,8 +87,7 @@ function ProjectPage() {
     setChanging(true)
     setActionError('')
     try {
-      await changeProjectStatus(project.id, next)
-      const updated = await getProject(project.id)
+      const updated = await changeProjectStatus(project.id, next)   // 응답이 바뀐 프로젝트
       setLoaded({ id: projectId, project: updated })
       reloadProjects()   // 사이드바·홈 목록도 최신으로
     } catch (err) {

@@ -20,7 +20,8 @@ public enum ErrorCode {
     PROJECT_NOT_FOUND(HttpStatus.NOT_FOUND, "PROJECT_002", "프로젝트를 찾을 수 없습니다."),
     PART_NOT_FOUND(HttpStatus.NOT_FOUND, "PART_001", "파트를 찾을 수 없습니다."),
     TASK_NOT_FOUND(HttpStatus.NOT_FOUND, "TASK_001", "작업을 찾을 수 없습니다."),
-    TASK_INVALID_DATE_RANGE(HttpStatus.BAD_REQUEST, "TASK_002", "마감일은 시작일보다 빠를 수 없습니다.");
+    TASK_INVALID_DATE_RANGE(HttpStatus.BAD_REQUEST, "TASK_002", "마감일은 시작일보다 빠를 수 없습니다."),
+    CHECKLIST_ITEM_NOT_FOUND(HttpStatus.NOT_FOUND, "CHECKLIST_001", "체크리스트 항목을 찾을 수 없습니다.");
 
     private final HttpStatus status;
     private final String code;

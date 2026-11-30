@@ -1,5 +1,6 @@
 package com.donelog.domain.project;
 
+import com.donelog.domain.checklist.ChecklistItemRepository;
 import com.donelog.domain.task.TaskRepository;
 import com.donelog.domain.member.Member;
 import com.donelog.domain.member.MemberRepository;
@@ -27,6 +28,7 @@ public class ProjectService {
     private final MemberRepository memberRepository;
     private final PartRepository partRepository;
     private final TaskRepository taskRepository;
+    private final ChecklistItemRepository checklistItemRepository;
     private final ProjectAccessChecker projectAccessChecker;
 
     @Transactional
@@ -86,10 +88,11 @@ public class ProjectService {
     @Transactional
     public void delete(Long memberId, Long projectId) {
         Project project = projectAccessChecker.check(memberId, projectId);
-        taskRepository.deleteByPartProjectId(projectId);        // 손자: 작업
-        partRepository.deleteByProjectId(projectId);            // 자식 1: 파트
-        projectMemberRepository.deleteByProjectId(projectId);   // 자식 2: 연결표
-        projectRepository.delete(project);                      // 부모: 프로젝트
+        checklistItemRepository.deleteByTaskPartProjectId(projectId);   // 증손자: 체크리스트
+        taskRepository.deleteByPartProjectId(projectId);                // 손자: 작업
+        partRepository.deleteByProjectId(projectId);                    // 자식 1: 파트
+        projectMemberRepository.deleteByProjectId(projectId);           // 자식 2: 연결표
+        projectRepository.delete(project);                              // 부모: 프로젝트
     }
 
     private void validateDateRange(LocalDate startDate, LocalDate endDate) {

@@ -1,5 +1,6 @@
 package com.donelog.domain.task;
 
+import com.donelog.domain.checklist.ChecklistItemRepository;
 import com.donelog.domain.part.Part;
 import com.donelog.domain.part.PartRepository;
 import com.donelog.domain.project.ProjectAccessChecker;
@@ -28,6 +29,7 @@ public class TaskService {
             .thenComparing(Task::getId);
 
     private final TaskRepository taskRepository;
+    private final ChecklistItemRepository checklistItemRepository;
     private final PartRepository partRepository;
     private final ProjectAccessChecker projectAccessChecker;
 
@@ -80,7 +82,8 @@ public class TaskService {
     @Transactional
     public void delete(Long memberId, Long taskId) {
         Task task = findTaskWithAccess(memberId, taskId);
-        taskRepository.delete(task);   // 3-3: 체크리스트부터 지우는 줄이 앞에 붙어요
+        checklistItemRepository.deleteByTaskId(taskId);   // 자식: 체크리스트
+        taskRepository.delete(task);                      // 부모: 작업
     }
 
     // 작업이 있고 → 작업의 파트의 프로젝트 멤버인지 확인

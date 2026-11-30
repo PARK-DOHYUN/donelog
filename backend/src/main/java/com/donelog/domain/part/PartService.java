@@ -1,5 +1,6 @@
 package com.donelog.domain.part;
 
+import com.donelog.domain.checklist.ChecklistItemRepository;
 import com.donelog.domain.part.dto.PartRequest;
 import com.donelog.domain.part.dto.PartResponse;
 import com.donelog.domain.part.dto.PartStatusRequest;
@@ -21,6 +22,7 @@ public class PartService {
 
     private final PartRepository partRepository;
     private final TaskRepository taskRepository;
+    private final ChecklistItemRepository checklistItemRepository;
     private final ProjectAccessChecker projectAccessChecker;
 
     @Transactional
@@ -57,8 +59,9 @@ public class PartService {
     @Transactional
     public void delete(Long memberId, Long partId) {
         Part part = findPartWithAccess(memberId, partId);
-        taskRepository.deleteByPartId(partId);   // 자식: 작업 먼저
-        partRepository.delete(part);             // 부모: 파트
+        checklistItemRepository.deleteByTaskPartId(partId);   // 손자: 체크리스트
+        taskRepository.deleteByPartId(partId);                // 자식: 작업
+        partRepository.delete(part);                          // 부모: 파트
     }
 
     // 파트가 있고 → 그 파트의 프로젝트 멤버인지 확인
